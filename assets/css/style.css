@@ -1,0 +1,925 @@
+/* =====================================================
+   STUDENT MANAGEMENT SYSTEM
+   PROFESSIONAL ADMINISTRATOR DASHBOARD
+===================================================== */
+
+
+/* =====================================================
+   1. GLOBAL SETTINGS
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #17243a;
+    --blue: #315b9c;
+    --text: #263449;
+    --muted: #8290a3;
+    --border: #e2e7ef;
+    --background: #f5f6f8;
+    --white: #ffffff;
+    --danger: #dc3545;
+    --danger-hover: #b02a37;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   2. SIDEBAR
+===================================================== */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #52627a var(--navy);
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #52627a;
+    border-radius: 8px;
+}
+
+
+/* Brand */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 30px 22px;
+    min-height: 145px;
+    border-bottom: 1px solid #344158;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: var(--blue);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.brand h2 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #aab6c8;
+    margin-top: 7px;
+}
+
+
+/* Navigation */
+
+.navigation-label {
+    padding: 22px 22px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #8795aa;
+}
+
+.sidebar-nav {
+    padding: 0 12px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    margin-bottom: 5px;
+    color: #c4cedc;
+    font-size: 14px;
+    border-radius: 4px;
+    transition: 0.2s ease;
+}
+
+.nav-link svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.nav-link:hover {
+    background: #293b57;
+    color: var(--white);
+}
+
+.nav-link.active {
+    background: var(--blue);
+    color: var(--white);
+}
+
+
+/* =====================================================
+   3. ADMINISTRATOR PROFILE
+===================================================== */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid #344158;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+}
+
+/* Administrator icon and details */
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-avatar,
+.header-avatar {
+    width: 42px;
+    height: 42px;
+    background: var(--blue);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.admin-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.admin-details strong {
+    font-size: 14px;
+    color: var(--white);
+    display: block;
+}
+
+.admin-details small {
+    color: #aab6c8;
+    font-size: 12px;
+    display: block;
+}
+
+
+/* =====================================================
+   4. LOGOUT BUTTON
+===================================================== */
+
+.logout-link {
+    display: block;
+    width: 100%;
+    padding: 10px 13px;
+    background: var(--danger);
+    color: var(--white);
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+}
+
+.logout-link:hover {
+    background: var(--danger-hover);
+    color: var(--white);
+}
+
+
+/* =====================================================
+   5. MAIN CONTENT
+===================================================== */
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 0 38px;
+    min-width: 0;
+}
+
+
+/* Header */
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.top-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-details {
+    text-align: right;
+}
+
+.profile-details strong {
+    display: block;
+    font-size: 14px;
+}
+
+.profile-details small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+
+/* =====================================================
+   6. WELCOME SECTION
+===================================================== */
+
+.page-intro {
+    margin-bottom: 32px;
+}
+
+.page-intro h1 {
+    font-size: 25px;
+    font-weight: 600;
+    color: #243247;
+    margin-bottom: 10px;
+}
+
+.page-intro p {
+    font-size: 15px;
+    color: #778397;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   7. STATISTICS CARDS
+===================================================== */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 42px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid #e7eaf0;
+    padding: 21px;
+    border-radius: 7px;
+    min-height: 155px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.stat-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.stat-heading span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #718096;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.stat-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.stat-icon.blue {
+    color: #315b9c;
+    background: #edf3fb;
+}
+
+.stat-icon.purple {
+    color: #7654a5;
+    background: #f2edfa;
+}
+
+.stat-icon.green {
+    color: #27845b;
+    background: #eaf5ef;
+}
+
+.stat-icon.orange {
+    color: #c17a32;
+    background: #fbf1e7;
+}
+
+.stat-icon.teal {
+    color: #278b91;
+    background: #e8f5f5;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #253449;
+    margin-bottom: 7px;
+}
+
+.stat-card small {
+    font-size: 13px;
+    color: #97a1af;
+}
+
+
+/* =====================================================
+   8. MANAGEMENT SECTIONS
+===================================================== */
+
+.management-section,
+.content-section {
+    margin-bottom: 38px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 21px;
+    font-weight: 600;
+    color: #263449;
+    margin-bottom: 6px;
+}
+
+.section-header p {
+    font-size: 14px;
+    color: #8994a5;
+}
+
+
+/* =====================================================
+   9. MANAGEMENT MODULES
+===================================================== */
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.module-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background: var(--white);
+    border: 1px solid #e6e9ef;
+    padding: 21px;
+    border-radius: 7px;
+    min-height: 104px;
+    color: #273449;
+    transition: 0.2s ease;
+}
+
+.module-card:hover {
+    border-color: var(--blue);
+    background: #fcfdff;
+    transform: translateY(-2px);
+}
+
+.module-icon {
+    min-width: 46px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2f8;
+    color: var(--blue);
+    border-radius: 4px;
+}
+
+.module-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.module-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.module-content h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #263449;
+    margin-bottom: 6px;
+}
+
+.module-content p {
+    color: #8490a1;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.module-arrow {
+    color: #a1adbc;
+}
+
+.module-arrow svg {
+    width: 21px;
+    height: 21px;
+}
+
+
+/* =====================================================
+   10. CONTENT PANELS
+===================================================== */
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 22px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+
+/* =====================================================
+   11. RECENT ACTIVITIES
+===================================================== */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.activity-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.activity-row:first-child {
+    padding-top: 2px;
+}
+
+.activity-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 2px;
+}
+
+.activity-marker {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #edf3fb;
+    color: var(--blue);
+}
+
+.activity-marker svg {
+    width: 21px;
+    height: 21px;
+}
+
+.activity-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-main strong {
+    font-size: 14px;
+    color: #263449;
+}
+
+.activity-main span {
+    font-size: 13px;
+    color: #8490a1;
+}
+
+.activity-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    text-align: right;
+}
+
+.activity-meta span {
+    font-size: 12px;
+    color: #62738a;
+}
+
+.activity-meta time {
+    font-size: 12px;
+    color: #9aa4b2;
+}
+
+.empty-state {
+    padding: 25px 10px;
+    color: #8490a1;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   12. ACADEMIC OVERVIEW TABLE
+===================================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    padding: 14px 13px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.data-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+}
+
+.data-table td {
+    color: #334155;
+    font-size: 14px;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* =====================================================
+   13. ACADEMIC SUMMARY
+===================================================== */
+
+.academic-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.summary-box {
+    background: #f7f9fc;
+    border: 1px solid #edf0f4;
+    padding: 16px;
+    border-radius: 6px;
+}
+
+.summary-box span {
+    display: block;
+    color: #8290a3;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.summary-box strong {
+    color: #263449;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   14. GRADE DISTRIBUTION
+===================================================== */
+
+.grade-section {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f4;
+}
+
+.grade-section h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.grade-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.grade-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f7f9fc;
+    border: 1px solid #edf0f4;
+    border-radius: 5px;
+    padding: 9px 12px;
+}
+
+.grade-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.grade-count {
+    font-size: 12px;
+    color: #8290a3;
+}
+
+
+/* =====================================================
+   15. FINANCIAL OVERVIEW
+===================================================== */
+
+.financial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.financial-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 22px;
+}
+
+.financial-card span {
+    display: block;
+    color: #8290a3;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.financial-card strong {
+    display: block;
+    color: #263449;
+    font-size: 22px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   16. FOOTER
+===================================================== */
+
+.footer {
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer p {
+    color: #929cab;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   17. TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 1250px) {
+
+    .main-content {
+        padding: 0 25px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+        padding: 0 20px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================================
+   18. MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 620px) {
+
+    .dashboard-layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+    }
+
+    .brand {
+        min-height: 100px;
+        padding: 20px;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    .admin-profile {
+        display: flex;
+        align-items: center;
+    }
+
+    .logout-link {
+        width: 100%;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .top-header {
+        gap: 12px;
+        padding: 20px 0;
+    }
+
+    .top-header h2 {
+        font-size: 20px;
+    }
+
+    .profile-details {
+        display: none;
+    }
+
+    .page-intro h1 {
+        font-size: 21px;
+    }
+
+    .page-intro p {
+        font-size: 13px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+        min-height: 135px;
+    }
+
+    .stat-card h2 {
+        font-size: 27px;
+    }
+
+    .stat-heading span {
+        font-size: 12px;
+    }
+
+    .modules-grid,
+    .financial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .academic-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-row {
+        align-items: flex-start;
+    }
+
+    .activity-meta {
+        max-width: 105px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+}
+
+
+/* =====================================================
+   END OF STYLESHEET
+===================================================== */

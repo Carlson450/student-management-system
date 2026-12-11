@@ -1,0 +1,21 @@
+# Database credentials
+config/db.php
+
+# Environment and secret files
+.env
+.env.*
+
+# Database backups and exports
+*.sql
+*.sql.zip
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Database testing files
+test_connection.php
+test_db.php
